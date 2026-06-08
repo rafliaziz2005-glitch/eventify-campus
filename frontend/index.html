@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Eventify Campus – Platform Manajemen Event Kampus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo" onclick="goToLanding()">
+      <span class="logo-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5b50f0"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+            <linearGradient id="lg2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff5c7f"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
+          </defs>
+          <rect x="4" y="11" width="32" height="24" rx="5" fill="url(#lg1)"/>
+          <rect x="4" y="11" width="32" height="9" rx="5" fill="white" fill-opacity="0.18"/>
+          <rect x="12" y="7" width="3" height="8" rx="1.5" fill="url(#lg2)"/>
+          <rect x="25" y="7" width="3" height="8" rx="1.5" fill="url(#lg2)"/>
+          <circle cx="13" cy="26" r="2" fill="white" fill-opacity="0.9"/>
+          <circle cx="20" cy="26" r="2" fill="white" fill-opacity="0.9"/>
+          <circle cx="27" cy="26" r="2" fill="white" fill-opacity="0.9"/>
+          <circle cx="13" cy="32" r="2" fill="white" fill-opacity="0.45"/>
+          <circle cx="20" cy="32" r="2" fill="white" fill-opacity="0.45"/>
+          <circle cx="29" cy="30" r="5" fill="url(#lg2)"/>
+          <text x="29" y="33.5" text-anchor="middle" font-size="8" font-family="sans-serif" fill="white" font-weight="900">&#9733;</text>
+          <polygon points="20,1 29,5.5 20,10 11,5.5" fill="url(#lg2)"/>
+          <rect x="18.5" y="9" width="3" height="3" fill="url(#lg2)"/>
+        </svg>
+      </span>
+      <span class="logo-wordmark">
+        <span class="logo-name">Eventify<span class="logo-accent">Campus</span></span>
+        <span class="logo-sub">Event Platform</span>
+      </span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home"     class="nav-link active">Home</a></li>
+      <li><a href="#events"   class="nav-link">Events</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#about"    class="nav-link">About</a></li>
+      <li><a href="#contact"  class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-dark-toggle" id="darkToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+      <button class="btn-login" onclick="openModal('loginModal')"><i class="fas fa-sign-in-alt"></i> Login</button>
+      <button class="btn-register-nav" onclick="openModal('registerModal')">Daftar</button>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     LANDING PAGE
+═══════════════════════════════════════ -->
+<div id="landingPage">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge"><i class="fas fa-star"></i> Platform #1 Event Kampus</div>
+        <h1 class="hero-title">Kelola &amp; Ikuti <span class="gradient-text">Event Kampus</span> Lebih Mudah</h1>
+        <p class="hero-desc">Eventify Campus hadir sebagai solusi digital terpadu untuk mahasiswa dan pengelola kampus dalam menyelenggarakan, mendaftar, dan memantau berbagai kegiatan akademik &amp; non-akademik.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="openModal('registerModal')"><i class="fas fa-rocket"></i> Mulai Gratis</button>
+          <button class="btn-outline" onclick="scrollToSection('events')"><i class="fas fa-calendar-alt"></i> Lihat Event</button>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <img src="https://i.pravatar.cc/32?img=1" alt="u"/>
+            <img src="https://i.pravatar.cc/32?img=2" alt="u"/>
+            <img src="https://i.pravatar.cc/32?img=3" alt="u"/>
+            <img src="https://i.pravatar.cc/32?img=4" alt="u"/>
+          </div>
+          <span><strong>12,000+</strong> mahasiswa aktif bergabung</span>
+        </div>
+      </div>
+      <div class="hero-illustration">
+        <div class="hero-card hero-card-1"><i class="fas fa-calendar-check"></i><div><div class="hc-title">Workshop UI/UX</div><div class="hc-sub">Besok · Aula A</div></div><span class="badge-new">New</span></div>
+        <div class="hero-card hero-card-2"><i class="fas fa-trophy"></i><div><div class="hc-title">Kompetisi Coding</div><div class="hc-sub">12 Jun · 150 Peserta</div></div><span class="badge-hot">Hot</span></div>
+        <div class="hero-card hero-card-3"><i class="fas fa-certificate"></i><div><div class="hc-title">Sertifikat Digital</div><div class="hc-sub">Langsung diterima</div></div></div>
+        <div class="hero-orb"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTICS -->
+  <section class="stats-section">
+    <div class="stats-container">
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-alt"></i></div><div class="stat-number" data-target="420">0</div><div class="stat-label">Total Event</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-number" data-target="12480">0</div><div class="stat-label">Total Mahasiswa</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-building"></i></div><div class="stat-number" data-target="68">0</div><div class="stat-label">Organisasi</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-certificate"></i></div><div class="stat-number" data-target="9350">0</div><div class="stat-label">Sertifikat Diterbitkan</div></div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="events-section" id="events">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Events Terkini</span>
+        <h2>Event <span class="gradient-text">Unggulan</span> Kampus</h2>
+        <p>Temukan berbagai event menarik dari seminar, workshop, kompetisi hingga kegiatan sosial mahasiswa.</p>
+      </div>
+      <div class="events-filter-bar">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="seminar">Seminar</button>
+        <button class="filter-btn" data-filter="workshop">Workshop</button>
+        <button class="filter-btn" data-filter="kompetisi">Kompetisi</button>
+        <button class="filter-btn" data-filter="webinar">Webinar</button>
+      </div>
+      <div class="events-grid" id="eventsGrid"></div>
+      <div class="events-more">
+        <button class="btn-outline" onclick="navigateTo('eventsPage','Events','Beranda')"><i class="fas fa-th-large"></i> Lihat Semua Event</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Kenapa Kami</span>
+        <h2>Fitur <span class="gradient-text">Lengkap</span> untuk Kamu</h2>
+        <p>Semua yang kamu butuhkan untuk mengelola dan mengikuti event kampus ada di sini.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-user-check"></i></div><h3>Online Registration</h3><p>Daftar event kapan saja dan di mana saja hanya dalam beberapa klik tanpa antri panjang.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-tasks"></i></div><h3>Event Management</h3><p>Kelola semua event kamu dalam satu dashboard yang intuitif dan mudah digunakan.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-clipboard-check"></i></div><h3>Attendance Tracking</h3><p>Absensi digital otomatis dengan QR Code untuk memastikan kehadiran tercatat akurat.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-history"></i></div><h3>Event History</h3><p>Riwayat lengkap semua event yang pernah kamu ikuti tersimpan rapi dan dapat diakses kapan saja.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-certificate"></i></div><h3>Digital Certificate</h3><p>Sertifikat digital berverifikasi langsung diterima setelah event selesai, siap untuk portofolio.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-bell"></i></div><h3>Smart Notifications</h3><p>Dapatkan notifikasi real-time untuk pengingat event, pengumuman penting, dan update terbaru.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section" id="about">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-badge">Testimoni</span>
+        <h2>Apa Kata <span class="gradient-text">Mereka?</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"Eventify Campus benar-benar mengubah cara saya mengikuti kegiatan kampus. Semua informasi event ada di satu tempat!"</p>
+          <div class="testi-author"><img src="https://i.pravatar.cc/48?img=10" alt="Reza"/><div><strong>Reza Pratama</strong><span>Mahasiswa Sistem Informasi</span></div></div>
+        </div>
+        <div class="testi-card featured-testi">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+          <p>"Sebagai ketua BEM, fitur event management-nya sangat membantu kami mengelola peserta seminar nasional dengan ribuan pendaftar."</p>
+          <div class="testi-author"><img src="https://i.pravatar.cc/48?img=20" alt="Sari"/><div><strong>Sari Dewi Putri</strong><span>Ketua BEM Universitas</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+          <p>"Sertifikat digitalnya keren banget! Langsung bisa saya upload ke LinkedIn setelah workshop selesai."</p>
+          <div class="testi-author"><img src="https://i.pravatar.cc/48?img=33" alt="Dimas"/><div><strong>Dimas Ardianto</strong><span>Mahasiswa Teknik Informatika</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2>Siap Bergabung dengan <span class="gradient-text">Eventify Campus?</span></h2>
+        <p>Daftar sekarang dan mulai eksplorasi ratusan event kampus yang menakjubkan!</p>
+        <button class="btn-primary btn-large" onclick="openModal('registerModal')"><i class="fas fa-user-plus"></i> Daftar Sekarang – Gratis!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" onclick="goToLanding()">
+          <span class="logo-icon">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><defs><linearGradient id="flg1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5b50f0"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><linearGradient id="flg2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff5c7f"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect x="4" y="11" width="32" height="24" rx="5" fill="url(#flg1)"/><rect x="4" y="11" width="32" height="9" rx="5" fill="white" fill-opacity="0.18"/><rect x="12" y="7" width="3" height="8" rx="1.5" fill="url(#flg2)"/><rect x="25" y="7" width="3" height="8" rx="1.5" fill="url(#flg2)"/><circle cx="13" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="20" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="27" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="29" cy="30" r="5" fill="url(#flg2)"/><text x="29" y="33.5" text-anchor="middle" font-size="8" font-family="sans-serif" fill="white" font-weight="900">&#9733;</text><polygon points="20,1 29,5.5 20,10 11,5.5" fill="url(#flg2)"/></svg>
+          </span>
+          <span class="logo-wordmark"><span class="logo-name">Eventify<span class="logo-accent">Campus</span></span><span class="logo-sub">Event Platform</span></span>
+        </a>
+        <p>Platform manajemen event kampus terpadu untuk mahasiswa dan penyelenggara kegiatan akademik.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="footer-links"><h4>Platform</h4><ul><li><a href="#">Tentang Kami</a></li><li><a href="#">Fitur</a></li><li><a href="#">Harga</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div class="footer-links"><h4>Support</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Panduan</a></li><li><a href="#">Kontak</a></li><li><a href="#">Status</a></li></ul></div>
+      <div class="footer-newsletter">
+        <h4>Newsletter</h4>
+        <p>Dapatkan info event terbaru langsung di inbox-mu.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Email kamu..."/>
+          <button><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Eventify Campus. Dibuat dengan <i class="fas fa-heart"></i> untuk mahasiswa Indonesia.</p></div>
+  </footer>
+</div><!-- /landingPage -->
+
+<!-- ═══════════════════════════════════════
+     DASHBOARD MAHASISWA
+═══════════════════════════════════════ -->
+<div id="dashboardPage" class="app-page hidden">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><defs><linearGradient id="slg1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5b50f0"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><linearGradient id="slg2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff5c7f"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect x="4" y="11" width="32" height="24" rx="5" fill="url(#slg1)"/><rect x="4" y="11" width="32" height="9" rx="5" fill="white" fill-opacity="0.18"/><rect x="12" y="7" width="3" height="8" rx="1.5" fill="url(#slg2)"/><rect x="25" y="7" width="3" height="8" rx="1.5" fill="url(#slg2)"/><circle cx="13" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="20" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="27" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="29" cy="30" r="5" fill="url(#slg2)"/><text x="29" y="33.5" text-anchor="middle" font-size="8" font-family="sans-serif" fill="white" font-weight="900">&#9733;</text><polygon points="20,1 29,5.5 20,10 11,5.5" fill="url(#slg2)"/></svg></span>
+        <span class="logo-wordmark"><span class="logo-name">Eventify<span class="logo-accent">Campus</span></span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link active" onclick="showDashTab('dashHome',this)"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('eventsPage','Events','Dashboard')"><i class="fas fa-calendar-alt"></i><span>Events</span></a>
+        <a href="#" class="sidebar-link" onclick="showDashTab('myEvents',this)"><i class="fas fa-bookmark"></i><span>My Events</span></a>
+        <a href="#" class="sidebar-link" onclick="showDashTab('certificates',this)"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+        <a href="#" class="sidebar-link" onclick="showDashTab('profileTab',this)"><i class="fas fa-user-circle"></i><span>Profile</span></a>
+        <div class="sidebar-divider"></div><a href="#"id="adminMenu"class="sidebar-link sidebar-link-admin"onclick="openAdminPage()"style="display:none;"><i class="fas fa-shield-alt"></i>
+  <span>Admin Panel</span> </a>
+
+<a href="#" class="sidebar-link sidebar-link-logout" onclick="logout()">
+  <i class="fas fa-sign-out-alt"></i>
+  <span>Logout</span>
+</a>
+      </nav>
+      <div class="sidebar-user">
+        <img src="https://i.pravatar.cc/40?img=5" alt="User"/>
+        <div><div class="su-name" id="sidebarName">Ahmad Fauzi</div><div class="su-role">Mahasiswa</div></div>
+      </div>
+    </aside>
+    <main class="app-main">
+      <header class="app-header">
+        <button class="sidebar-toggle"><i class="fas fa-bars"></i></button>
+        <button class="app-back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i><span>Beranda</span></button>
+        <div class="app-header-right">
+          <button class="notif-btn" id="notifBtn"><i class="fas fa-bell"></i><span class="notif-badge">3</span></button>
+          <div class="header-user"><img src="https://i.pravatar.cc/36?img=5" alt="U"/><span id="headerName">Ahmad Fauzi</span></div>
+        </div>
+      </header>
+      <div class="notif-dropdown hidden" id="notifDropdown">
+        <div class="notif-header"><strong>Notifikasi</strong><span>3 baru</span></div>
+        <div class="notif-item unread"><i class="fas fa-calendar-check"></i><div><strong>Workshop UI/UX</strong><p>Pendaftaran kamu dikonfirmasi!</p><small>2 jam lalu</small></div></div>
+        <div class="notif-item unread"><i class="fas fa-bell"></i><div><strong>Seminar Nasional</strong><p>Dimulai besok pukul 09.00 WIB</p><small>5 jam lalu</small></div></div>
+        <div class="notif-item"><i class="fas fa-certificate"></i><div><strong>Sertifikat Siap</strong><p>Sertifikat Webinar AI telah tersedia</p><small>1 hari lalu</small></div></div>
+        <a href="#" class="notif-all">Lihat semua notifikasi</a>
+      </div>
+
+      <!-- TAB: DASHBOARD HOME -->
+      <div class="dash-tab active" id="dashHome">
+        <div class="dash-welcome">
+          <div class="dw-content"><h2>Selamat Datang, <span id="welcomeName">Ahmad</span>! 👋</h2><p>Kamu memiliki <strong>2 event</strong> yang akan datang minggu ini.</p></div>
+          <div class="dw-illustration"><i class="fas fa-graduation-cap"></i></div>
+        </div>
+        <div class="dash-stats">
+          <div class="ds-card"><div class="ds-icon" style="background:rgba(91,80,240,.12);color:#5b50f0"><i class="fas fa-calendar-check"></i></div><div class="ds-info"><span class="ds-num" id="dashStatEvents">0</span><span class="ds-label">Event Diikuti</span></div></div>
+          <div class="ds-card"><div class="ds-icon" style="background:rgba(255,92,127,.12);color:#ff5c7f"><i class="fas fa-clock"></i></div><div class="ds-info"><span class="ds-num">2</span><span class="ds-label">Akan Datang</span></div></div>
+          <div class="ds-card"><div class="ds-icon" style="background:rgba(10,189,227,.12);color:#0abde3"><i class="fas fa-certificate"></i></div><div class="ds-info"><span class="ds-num">5</span><span class="ds-label">Sertifikat</span></div></div>
+          <div class="ds-card"><div class="ds-icon" style="background:rgba(11,191,122,.12);color:#0bbf7a"><i class="fas fa-check-circle"></i></div><div class="ds-info"><span class="ds-num">92%</span><span class="ds-label">Kehadiran</span></div></div>
+        </div>
+        <div class="dash-section">
+          <div class="ds-header"><h3>Upcoming Events</h3><button class="btn-sm" onclick="navigateTo('eventsPage','Events','Dashboard')">Lihat Semua</button></div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead><tr><th>Event</th><th>Tanggal</th><th>Lokasi</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="upcomingEventsBody">
+                <tr><td><div class="td-event"><span class="td-dot" style="background:#5b50f0"></span>Workshop UI/UX Design</div></td><td>15 Jun 2025</td><td>Aula A</td><td><span class="badge-status confirmed">Confirmed</span></td><td><button class="btn-sm-outline" onclick="navigateTo('eventsPage','Events','Dashboard')">Detail</button></td></tr>
+                <tr><td><div class="td-event"><span class="td-dot" style="background:#ff5c7f"></span>Seminar Nasional AI</div></td><td>20 Jun 2025</td><td>Auditorium</td><td><span class="badge-status pending">Pending</span></td><td><button class="btn-sm-outline" onclick="navigateTo('eventsPage','Events','Dashboard')">Detail</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dash-section">
+          <div class="ds-header"><h3>Aktivitas Terbaru</h3></div>
+          <div class="activity-list">
+            <div class="activity-item"><div class="act-icon" style="background:rgba(11,191,122,.12);color:#0bbf7a"><i class="fas fa-certificate"></i></div><div class="act-info"><strong>Sertifikat diperoleh</strong><p>Webinar Entrepreneurship · 10 Jun 2025</p></div><span class="act-time">2 hari lalu</span></div>
+            <div class="activity-item"><div class="act-icon" style="background:rgba(91,80,240,.12);color:#5b50f0"><i class="fas fa-user-check"></i></div><div class="act-info"><strong>Pendaftaran dikonfirmasi</strong><p>Workshop UI/UX Design · 8 Jun 2025</p></div><span class="act-time">4 hari lalu</span></div>
+            <div class="activity-item"><div class="act-icon" style="background:rgba(255,92,127,.12);color:#ff5c7f"><i class="fas fa-calendar-plus"></i></div><div class="act-info"><strong>Berhasil mendaftar</strong><p>Seminar Nasional AI · 5 Jun 2025</p></div><span class="act-time">1 minggu lalu</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: MY EVENTS -->
+      <div class="dash-tab" id="myEvents">
+        <div class="page-title"><h2>My Events</h2><p>Event yang sedang dan pernah kamu ikuti</p></div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead><tr><th>Event</th><th>Kategori</th><th>Tanggal</th><th>Pendaftaran</th><th>Verifikasi</th><th>Kehadiran</th></tr></thead>
+            <tbody id="myEventsTableBody"><tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-300)">Belum ada event yang diikuti.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: CERTIFICATES -->
+<div class="dash-tab" id="certificates">
+  <div class="page-title"><h2>Sertifikat Digital</h2><p>Koleksi sertifikat dari event yang telah kamu selesaikan</p></div>
+  <div class="cert-grid" id="certGridDash"></div>
+</div>
+
+      <!-- TAB: PROFILE -->
+      <div class="dash-tab" id="profileTab">
+        <div class="page-title"><h2>Profile Saya</h2><p>Kelola informasi akun kamu</p></div>
+        <div class="profile-layout">
+          <div class="profile-card">
+            <div class="profile-avatar-wrap">
+              <img src="https://i.pravatar.cc/100?img=5" alt="Profile" class="profile-avatar" id="profileAvatar"/>
+              <button class="avatar-edit-btn" onclick="document.getElementById('avatarInput').click()"><i class="fas fa-camera"></i></button>
+              <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="changeAvatar(event)"/>
+            </div>
+            <h3 id="profileNameDisplay">Ahmad Fauzi</h3>
+            <p id="profileNIMDisplay">NIM: 2021110042</p>
+            <span class="profile-role-badge">Mahasiswa Aktif</span>
+          </div>
+          <div class="profile-form-card">
+            <div class="pf-header"><h3>Edit Profil</h3><button class="btn-sm" id="editProfileBtn" onclick="toggleEditProfile()"><i class="fas fa-edit"></i> Edit</button></div>
+            <div class="profile-form" id="profileForm">
+              <div class="form-row">
+                <div class="form-group"><label>Nama Lengkap</label><input type="text" id="pNama" value="Ahmad Fauzi" disabled/></div>
+                <div class="form-group"><label>NIM</label><input type="text" id="pNIM" value="2021110042" disabled/></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label>Fakultas</label><input type="text" id="pFakultas" value="Fakultas Ilmu Komputer" disabled/></div>
+                <div class="form-group"><label>Program Studi</label><input type="text" id="pProdi" value="Sistem Informasi" disabled/></div>
+              </div>
+              <div class="form-group"><label>Email</label><input type="email" id="pEmail" value="ahmad.fauzi@student.ac.id" disabled/></div>
+              <div class="form-group" id="passwordGroup" style="display:none"><label>Password Baru (opsional)</label><input type="password" id="pPassword" placeholder="Kosongkan jika tidak diubah"/></div>
+              <div class="form-actions" id="profileFormActions" style="display:none">
+                <button class="btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i> Simpan</button>
+                <button class="btn-outline" onclick="cancelEditProfile()">Batal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     EVENTS PAGE
+═══════════════════════════════════════ -->
+<div id="eventsPage" class="app-page hidden">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar2">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><defs><linearGradient id="slg3" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5b50f0"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><linearGradient id="slg4" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff5c7f"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect x="4" y="11" width="32" height="24" rx="5" fill="url(#slg3)"/><rect x="4" y="11" width="32" height="9" rx="5" fill="white" fill-opacity="0.18"/><rect x="12" y="7" width="3" height="8" rx="1.5" fill="url(#slg4)"/><rect x="25" y="7" width="3" height="8" rx="1.5" fill="url(#slg4)"/><circle cx="13" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="20" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="27" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="29" cy="30" r="5" fill="url(#slg4)"/><text x="29" y="33.5" text-anchor="middle" font-size="8" font-family="sans-serif" fill="white" font-weight="900">&#9733;</text><polygon points="20,1 29,5.5 20,10 11,5.5" fill="url(#slg4)"/></svg></span>
+        <span class="logo-wordmark"><span class="logo-name">Eventify<span class="logo-accent">Campus</span></span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link" onclick="goBack()"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+        <a href="#" class="sidebar-link active"><i class="fas fa-calendar-alt"></i><span>Events</span></a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('dashboardPage','Dashboard','Events');showDashTab('myEvents')"><i class="fas fa-bookmark"></i><span>My Events</span></a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('dashboardPage','Dashboard','Events');showDashTab('certificates')"><i class="fas fa-certificate"></i><span>Certificates</span></a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('dashboardPage','Dashboard','Events');showDashTab('profileTab')"><i class="fas fa-user-circle"></i><span>Profile</span></a>
+        <div class="sidebar-divider"></div>
+        <a href="#" class="sidebar-link sidebar-link-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+      <div class="sidebar-user"><img src="https://i.pravatar.cc/40?img=5" alt="U"/><div><div class="su-name" id="sidebarName2">Ahmad Fauzi</div><div class="su-role">Mahasiswa</div></div></div>
+    </aside>
+    <main class="app-main">
+      <header class="app-header">
+        <button class="sidebar-toggle"><i class="fas fa-bars"></i></button>
+        <button class="app-back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i><span id="eventsBackLabel">Dashboard</span></button>
+        <div class="page-header-title"><i class="fas fa-calendar-alt"></i><span>Semua Event</span></div>
+        <div class="app-header-right"><button class="notif-btn"><i class="fas fa-bell"></i><span class="notif-badge">3</span></button></div>
+      </header>
+      <div class="events-page-content">
+        <div class="ep-toolbar">
+          <div class="search-box"><i class="fas fa-search"></i><input type="text" id="eventSearch" placeholder="Cari event..." oninput="filterEvents()"/></div>
+          <select id="catFilter" onchange="filterEvents()" class="ep-select"><option value="all">Semua Kategori</option><option value="seminar">Seminar</option><option value="workshop">Workshop</option><option value="kompetisi">Kompetisi</option><option value="webinar">Webinar</option></select>
+          <select id="sortFilter" onchange="filterEvents()" class="ep-select"><option value="date">Urutkan: Tanggal</option><option value="name">Urutkan: Nama</option><option value="quota">Urutkan: Kuota</option></select>
+        </div>
+        <div class="events-grid events-page-grid" id="eventsPageGrid"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DETAIL EVENT PAGE
+═══════════════════════════════════════ -->
+<div id="detailPage" class="app-page hidden">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><defs><linearGradient id="slg5" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5b50f0"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><linearGradient id="slg6" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff5c7f"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect x="4" y="11" width="32" height="24" rx="5" fill="url(#slg5)"/><rect x="4" y="11" width="32" height="9" rx="5" fill="white" fill-opacity="0.18"/><rect x="12" y="7" width="3" height="8" rx="1.5" fill="url(#slg6)"/><rect x="25" y="7" width="3" height="8" rx="1.5" fill="url(#slg6)"/><circle cx="13" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="20" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="27" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="29" cy="30" r="5" fill="url(#slg6)"/><text x="29" y="33.5" text-anchor="middle" font-size="8" font-family="sans-serif" fill="white" font-weight="900">&#9733;</text><polygon points="20,1 29,5.5 20,10 11,5.5" fill="url(#slg6)"/></svg></span>
+        <span class="logo-wordmark"><span class="logo-name">Eventify<span class="logo-accent">Campus</span></span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link" onclick="navigateTo('dashboardPage','Dashboard','Events')"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+        <a href="#" class="sidebar-link" onclick="goBack()"><i class="fas fa-calendar-alt"></i><span>Events</span></a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('dashboardPage','Dashboard','Events');showDashTab('myEvents')"><i class="fas fa-bookmark"></i><span>My Events</span></a>
+        <a href="#" class="sidebar-link" onclick="navigateTo('dashboardPage','Dashboard','Events');showDashTab('profileTab')"><i class="fas fa-user-circle"></i><span>Profile</span></a>
+        <div class="sidebar-divider"></div>
+        <a href="#" class="sidebar-link sidebar-link-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+    </aside>
+    <main class="app-main">
+      <header class="app-header">
+        <button class="sidebar-toggle"><i class="fas fa-bars"></i></button>
+        <button class="app-back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i><span id="detailBackLabel">Events</span></button>
+        <div class="inline-breadcrumb" id="detailBreadcrumb">
+          <span class="ibc-item" onclick="navigateTo('dashboardPage','Dashboard','Events')">Dashboard</span>
+          <i class="fas fa-chevron-right ibc-sep"></i>
+          <span class="ibc-item" onclick="goBack()">Events</span>
+          <i class="fas fa-chevron-right ibc-sep"></i>
+          <span class="ibc-item ibc-current" id="detailBcName">Detail Event</span>
+        </div>
+      </header>
+      <div class="detail-content" id="detailContent"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN PAGE
+═══════════════════════════════════════ -->
+<div id="adminPage" class="app-page hidden">
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><svg width="32" height="32" viewBox="0 0 40 40" fill="none"><defs><linearGradient id="slg7" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#5b50f0"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient><linearGradient id="slg8" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff5c7f"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect x="4" y="11" width="32" height="24" rx="5" fill="url(#slg7)"/><rect x="4" y="11" width="32" height="9" rx="5" fill="white" fill-opacity="0.18"/><rect x="12" y="7" width="3" height="8" rx="1.5" fill="url(#slg8)"/><rect x="25" y="7" width="3" height="8" rx="1.5" fill="url(#slg8)"/><circle cx="13" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="20" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="27" cy="26" r="2" fill="white" fill-opacity="0.9"/><circle cx="29" cy="30" r="5" fill="url(#slg8)"/><text x="29" y="33.5" text-anchor="middle" font-size="8" font-family="sans-serif" fill="white" font-weight="900">&#9733;</text><polygon points="20,1 29,5.5 20,10 11,5.5" fill="url(#slg8)"/></svg></span>
+        <span class="logo-wordmark"><span class="logo-name">Eventify<span class="logo-accent">Campus</span></span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link active" onclick="switchAdminTab('tabOverview',this)"><i class="fas fa-tachometer-alt"></i><span>Overview</span></a>
+        <a href="#" class="sidebar-link" onclick="switchAdminTab('tabEvents',this)"><i class="fas fa-calendar-alt"></i><span>Kelola Event</span></a>
+        <a href="#" class="sidebar-link" onclick="switchAdminTab('tabParticipants',this)"><i class="fas fa-users"></i><span>Peserta</span></a>
+        <a href="#" class="sidebar-link" onclick="switchAdminTab('tabUsers',this)"><i class="fas fa-user-shield"></i><span>Pengguna</span></a>
+        <div class="sidebar-divider"></div>
+        <a href="#" class="sidebar-link" onclick="goBack()"><i class="fas fa-arrow-left"></i><span>Mode Mahasiswa</span></a>
+        <a href="#" class="sidebar-link sidebar-link-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+      <div class="sidebar-user"><img src="https://i.pravatar.cc/40?img=12" alt="Admin"/><div><div class="su-name" id="adminName">Admin</div><div class="su-role">Administrator</div></div></div>
+    </aside>
+    <main class="app-main">
+      <header class="app-header">
+        <button class="sidebar-toggle"><i class="fas fa-bars"></i></button>
+        <button class="app-back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i><span>Dashboard</span></button>
+        <div class="page-header-title admin-title"><i class="fas fa-shield-alt"></i><span>Admin Panel</span></div>
+        <div class="app-header-right"><button class="notif-btn"><i class="fas fa-bell"></i><span class="notif-badge">5</span></button></div>
+      </header>
+
+      <!-- ADMIN TAB NAV -->
+      <div class="admin-tab-nav">
+        <button class="admin-tab-btn active" onclick="switchAdminTab('tabOverview',this)"><i class="fas fa-th-large"></i> Overview</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabEvents',this)"><i class="fas fa-calendar-alt"></i> Kelola Event</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabParticipants',this)"><i class="fas fa-users"></i> Peserta</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabUsers',this)"><i class="fas fa-user-shield"></i> Pengguna</button>
+      </div>
+
+      <!-- OVERVIEW TAB -->
+      <div class="admin-tab active" id="tabOverview">
+        <div class="dash-stats">
+          <div class="ds-card"><div class="ds-icon" style="background:rgba(91,80,240,.12);color:#5b50f0"><i class="fas fa-calendar-alt"></i></div><div class="ds-info"><span class="ds-num" id="adminStatEvents">0</span><span class="ds-label">Total Event</span></div></div>
+          <div class="ds-card"><div class="ds-icon" style="background:rgba(255,92,127,.12);color:#ff5c7f"><i class="fas fa-users"></i></div><div class="ds-info"><span class="ds-num" id="adminStatPeserta">0</span><span class="ds-label">Total Peserta</span></div></div>
+          <div class="ds-card"><div class="ds-icon" style="background:rgba(10,189,227,.12);color:#0abde3"><i class="fas fa-building"></i></div><div class="ds-info"><span class="ds-num" id="adminStatOrg">68</span><span class="ds-label">Organisasi</span></div></div>
+          <div class="ds-card"><div class="ds-icon" style="background:rgba(11,191,122,.12);color:#0bbf7a"><i class="fas fa-clipboard-check"></i></div><div class="ds-info"><span class="ds-num" id="adminStatAbsensi">0</span><span class="ds-label">Total Absensi</span></div></div>
+        </div>
+        <div class="admin-charts">
+          <div class="chart-card"><h3>Statistik Event per Bulan</h3><div class="bar-chart" id="barChart"></div></div>
+          <div class="chart-card"><h3>Peserta per Kategori</h3>
+            <div class="donut-chart-wrap">
+              <div class="donut-chart"></div>
+              <div class="donut-legend">
+                <div><span style="background:#5b50f0"></span>Workshop (35%)</div>
+                <div><span style="background:#ff5c7f"></span>Seminar (28%)</div>
+                <div><span style="background:#0abde3"></span>Webinar (22%)</div>
+                <div><span style="background:#0bbf7a"></span>Kompetisi (15%)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-section">
+          <div class="ds-header"><h3>Event Terbaru</h3><button class="btn-sm" onclick="switchAdminTab('tabEvents',null)">Lihat Semua <i class="fas fa-arrow-right"></i></button></div>
+          <div class="table-wrapper"><table class="data-table"><thead><tr><th>Event</th><th>Kategori</th><th>Tanggal</th><th>Peserta/Kuota</th><th>Status</th></tr></thead><tbody id="adminOverviewBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- EVENTS TAB -->
+      <div class="admin-tab" id="tabEvents">
+        <div class="dash-section">
+          <div class="ds-header"><h3><i class="fas fa-calendar-alt" style="color:var(--indigo);margin-right:.4rem"></i>Kelola Event</h3><button class="btn-sm-primary" onclick="openAddEventModal()"><i class="fas fa-plus"></i> Tambah Event</button></div>
+          <div class="admin-toolbar">
+            <div class="search-box"><i class="fas fa-search"></i><input type="text" id="adminEventSearch" placeholder="Cari event..." oninput="adminSearchEvents()"/></div>
+            <select class="ep-select" onchange="adminFilterByCategory(this.value)"><option value="all">Semua Kategori</option><option value="seminar">Seminar</option><option value="workshop">Workshop</option><option value="kompetisi">Kompetisi</option><option value="webinar">Webinar</option></select>
+          </div>
+          <div class="table-wrapper"><table class="data-table"><thead><tr><th>Nama Event</th><th>Kategori</th><th>Tanggal</th><th>Peserta</th><th>Kuota</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="adminEventsBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- PARTICIPANTS TAB -->
+      <div class="admin-tab" id="tabParticipants">
+        <div class="dash-section">
+          <div class="ds-header"><h3><i class="fas fa-users" style="color:var(--coral);margin-right:.4rem"></i>Manajemen Peserta</h3></div>
+          <div class="admin-toolbar">
+            <select class="ep-select" id="adminParticipantFilter" onchange="adminFilterParticipants()"><option value="all">Semua Event</option></select>
+          </div>
+          <div class="table-wrapper"><table class="data-table"><thead><tr><th>Nama</th><th>NIM</th><th>Event</th><th>Tanggal Daftar</th><th>Status Verifikasi</th><th>Kehadiran</th></tr></thead><tbody id="adminParticipantsBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- USERS TAB -->
+      <div class="admin-tab" id="tabUsers">
+        <div class="dash-section">
+          <div class="ds-header"><h3><i class="fas fa-user-shield" style="color:var(--cyan);margin-right:.4rem"></i>Manajemen Pengguna</h3></div>
+          <div class="table-wrapper"><table class="data-table"><thead><tr><th>Nama</th><th>Email</th><th>NIM / Jabatan</th><th>Role</th><th>Aksi</th></tr></thead><tbody id="adminUsersBody"></tbody></table></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     LOGIN MODAL
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="loginModal" onclick="closeModalOutside(event,'loginModal')">
+  <div class="modal">
+    <button class="modal-back-btn" onclick="closeModal('loginModal')"><i class="fas fa-arrow-left"></i> Beranda</button>
+    <button class="modal-close" onclick="closeModal('loginModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <div class="modal-logo"><svg width="30" height="30" viewBox="0 0 40 40" fill="none"><rect x="4" y="11" width="32" height="24" rx="5" fill="white" fill-opacity="0.9"/><rect x="4" y="11" width="32" height="9" rx="5" fill="white"/><rect x="12" y="7" width="3" height="8" rx="1.5" fill="white" fill-opacity="0.8"/><rect x="25" y="7" width="3" height="8" rx="1.5" fill="white" fill-opacity="0.8"/><circle cx="13" cy="26" r="2" fill="#5b50f0"/><circle cx="20" cy="26" r="2" fill="#5b50f0"/><circle cx="27" cy="26" r="2" fill="#5b50f0"/><circle cx="13" cy="32" r="2" fill="#5b50f0" fill-opacity="0.5"/><circle cx="20" cy="32" r="2" fill="#5b50f0" fill-opacity="0.5"/><polygon points="20,1 29,5.5 20,10 11,5.5" fill="white"/></svg></div>
+      <h2>Masuk ke Akun</h2>
+      <p>Masuk untuk mengakses semua fitur Eventify Campus</p>
+    </div>
+    <div class="modal-body">
+      <!-- ROLE HINT -->
+      <div class="login-role-hint">
+        <div class="role-hint-card role-hint-admin" onclick="fillLogin('admin@eventify.ac.id','Admin@123')">
+          <div class="rhc-label"><i class="fas fa-shield-alt"></i> Login sebagai Admin</div>
+          <div class="rhc-cred">admin@eventify.ac.id / Admin@123</div>
+        </div>
+        <div class="role-hint-card role-hint-user" onclick="fillLogin('demo@student.ac.id','demo123')">
+          <div class="rhc-label"><i class="fas fa-user-graduate"></i> Login sebagai Mahasiswa</div>
+          <div class="rhc-cred">demo@student.ac.id / demo123</div>
+        </div>
+      </div>
+      <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="loginEmail" placeholder="nama@student.ac.id"/><span class="field-error" id="loginEmailErr"></span></div>
+      <div class="form-group"><label><i class="fas fa-lock"></i> Password</label><div class="input-with-toggle"><input type="password" id="loginPassword" placeholder="Masukkan password"/><button class="toggle-pass" onclick="togglePass('loginPassword',this)"><i class="fas fa-eye"></i></button></div><span class="field-error" id="loginPassErr"></span></div>
+      <div class="form-row-inline">
+        <label class="checkbox-label"><input type="checkbox" id="rememberMe"/> Ingat Saya</label>
+        <a href="#" class="forgot-link" onclick="forgotPassword()">Lupa Password?</a>
+      </div>
+      <button class="btn-primary btn-block" onclick="handleLogin()"><i class="fas fa-sign-in-alt"></i> Masuk</button>
+      <p class="modal-switch">Belum punya akun? <a href="#" onclick="switchModal('loginModal','registerModal')">Daftar Sekarang</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     REGISTER MODAL
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="registerModal" onclick="closeModalOutside(event,'registerModal')">
+  <div class="modal modal-lg">
+    <button class="modal-back-btn" onclick="switchModal('registerModal','loginModal')"><i class="fas fa-arrow-left"></i> Login</button>
+    <button class="modal-close" onclick="closeModal('registerModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <div class="modal-logo"><svg width="30" height="30" viewBox="0 0 40 40" fill="none"><rect x="4" y="11" width="32" height="24" rx="5" fill="white" fill-opacity="0.9"/><rect x="4" y="11" width="32" height="9" rx="5" fill="white"/><rect x="12" y="7" width="3" height="8" rx="1.5" fill="white" fill-opacity="0.8"/><rect x="25" y="7" width="3" height="8" rx="1.5" fill="white" fill-opacity="0.8"/><circle cx="13" cy="26" r="2" fill="#5b50f0"/><circle cx="20" cy="26" r="2" fill="#5b50f0"/><circle cx="27" cy="26" r="2" fill="#5b50f0"/><circle cx="13" cy="32" r="2" fill="#5b50f0" fill-opacity="0.5"/><circle cx="20" cy="32" r="2" fill="#5b50f0" fill-opacity="0.5"/><polygon points="20,1 29,5.5 20,10 11,5.5" fill="white"/></svg></div>
+      <h2>Buat Akun Mahasiswa</h2>
+      <p>Bergabung dengan ribuan mahasiswa di Eventify Campus</p>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label><i class="fas fa-user"></i> Nama Lengkap</label><input type="text" id="regNama" placeholder="Ahmad Fauzi"/><span class="field-error" id="regNamaErr"></span></div>
+        <div class="form-group"><label><i class="fas fa-id-card"></i> NIM</label><input type="text" id="regNIM" placeholder="2021110042"/><span class="field-error" id="regNIMErr"></span></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label><i class="fas fa-university"></i> Fakultas</label><select id="regFakultas"><option value="">Pilih Fakultas</option><option>Fakultas Ilmu Komputer</option><option>Fakultas Ekonomi</option><option>Fakultas Teknik</option><option>Fakultas Hukum</option><option>Fakultas Kedokteran</option><option>Fakultas MIPA</option></select><span class="field-error" id="regFakultasErr"></span></div>
+        <div class="form-group"><label><i class="fas fa-graduation-cap"></i> Program Studi</label><input type="text" id="regProdi" placeholder="Sistem Informasi"/><span class="field-error" id="regProdiErr"></span></div>
+      </div>
+      <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="regEmail" placeholder="nama@student.ac.id"/><span class="field-error" id="regEmailErr"></span></div>
+      <div class="form-row">
+        <div class="form-group"><label><i class="fas fa-lock"></i> Password</label><div class="input-with-toggle"><input type="password" id="regPassword" placeholder="Min. 8 karakter"/><button class="toggle-pass" onclick="togglePass('regPassword',this)"><i class="fas fa-eye"></i></button></div><span class="field-error" id="regPassErr"></span></div>
+        <div class="form-group"><label><i class="fas fa-lock"></i> Konfirmasi Password</label><div class="input-with-toggle"><input type="password" id="regConfirm" placeholder="Ulangi password"/><button class="toggle-pass" onclick="togglePass('regConfirm',this)"><i class="fas fa-eye"></i></button></div><span class="field-error" id="regConfirmErr"></span></div>
+      </div>
+      <div class="form-group"><label class="checkbox-label"><input type="checkbox" id="agreeTerms"/> Saya menyetujui <a href="#" style="color:var(--indigo)">Syarat &amp; Ketentuan</a> yang berlaku</label></div>
+      <button class="btn-primary btn-block" onclick="handleRegister()"><i class="fas fa-user-plus"></i> Buat Akun</button>
+      <p class="modal-switch">Sudah punya akun? <a href="#" onclick="switchModal('registerModal','loginModal')">Masuk</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     EVENT FORM MODAL (Admin)
+═══════════════════════════════════════ -->
+<div class="modal-overlay" id="eventFormModal" onclick="closeModalOutside(event,'eventFormModal')">
+  <div class="modal modal-lg">
+    <button class="modal-close" onclick="closeModal('eventFormModal')"><i class="fas fa-times"></i></button>
+    <div class="modal-header">
+      <div class="modal-logo" style="background:linear-gradient(135deg,#5b50f0,#8b5cf6)"><i class="fas fa-calendar-plus" style="font-size:1.4rem;color:#fff"></i></div>
+      <h2 id="eventModalTitle">Tambah Event Baru</h2>
+      <p>Isi form berikut untuk menambah event ke platform</p>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label><i class="fas fa-heading"></i> Nama Event *</label><input type="text" id="efTitle" placeholder="Contoh: Workshop UI/UX Design 2025"/></div>
+      <div class="form-row">
+        <div class="form-group"><label><i class="fas fa-tag"></i> Kategori *</label><select id="efCategory"><option value="seminar">Seminar</option><option value="workshop">Workshop</option><option value="kompetisi">Kompetisi</option><option value="webinar">Webinar</option></select></div>
+        <div class="form-group"><label><i class="fas fa-calendar-alt"></i> Tanggal *</label><input type="date" id="efDate"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label><i class="fas fa-clock"></i> Jam Mulai *</label><input type="time" id="efTimeStart" placeholder="08:00"/></div>
+        <div class="form-group"><label><i class="fas fa-clock"></i> Jam Selesai *</label><input type="time" id="efTimeEnd" placeholder="17:00"/></div>
+      </div>
+      <div class="form-group"><label><i class="fas fa-map-marker-alt"></i> Lokasi *</label><input type="text" id="efLocation" placeholder="Contoh: Aula A – Gedung Rektorat / Online – Zoom"/></div>
+      <div class="form-group"><label><i class="fas fa-building"></i> Nama Penyelenggara *</label><input type="text" id="efOrganizer" placeholder="Contoh: BEM Fakultas Ilmu Komputer"/></div>
+      <div class="form-row">
+        <div class="form-group"><label><i class="fas fa-users"></i> Kuota Peserta *</label><input type="number" id="efQuota" placeholder="100" min="1"/></div>
+        <div class="form-group"><label><i class="fas fa-money-bill"></i> Biaya Pendaftaran</label><input type="text" id="efPrice" placeholder="Gratis / Rp 50.000"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label><i class="fas fa-toggle-on"></i> Status Event</label><select id="efStatus"><option value="Buka">Buka</option><option value="Penuh">Penuh</option><option value="Selesai">Selesai</option><option value="Dibatalkan">Dibatalkan</option></select></div>
+        <div class="form-group"><label><i class="fas fa-image"></i> URL Gambar (opsional)</label><input type="url" id="efImg" placeholder="https://images.unsplash.com/..."/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label><i class="fas fa-envelope"></i> Email Contact Person</label><input type="email" id="efCpEmail" placeholder="panitia@event.ac.id"/></div>
+        <div class="form-group"><label><i class="fab fa-whatsapp"></i> Link Grup Peserta</label><input type="url" id="efGroupLink" placeholder="https://chat.whatsapp.com/..."/></div>
+      </div>
+      <div class="form-group"><label><i class="fas fa-align-left"></i> Deskripsi Event</label><textarea id="efDesc" rows="3" placeholder="Deskripsi singkat tentang event ini..."></textarea></div>
+      <div class="form-group"><label><i class="fas fa-question-circle"></i> FAQ (opsional)</label><textarea id="efFaq" rows="3" placeholder="Q: Apakah ada sertifikat?&#10;A: Ya, semua peserta mendapat sertifikat digital.&#10;&#10;Q: Berapa batas usia peserta?&#10;A: Terbuka untuk semua mahasiswa aktif."></textarea><span style="font-size:.73rem;color:var(--text-300);margin-top:.25rem;display:block">Format: Q: pertanyaan (baris baru) A: jawaban</span></div>
+      <button class="btn-primary btn-block" id="eventModalBtn" onclick="saveNewEvent()"><i class="fas fa-save"></i> Simpan Event</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle toast-icon"></i><span id="toastMsg">Berhasil!</span></div>
+
+<script src="script.js"></script>
+<div class="payment-overlay" id="paymentOverlay" onclick="closePaymentOutside(event)">
+  <div class="payment-modal" id="paymentModal">
+
+    <!-- HEADER -->
+    <div class="pm-header">
+      <div class="pm-header-left">
+        <div class="pm-logo-badge">
+          <i class="fas fa-shield-alt"></i> Eventify Pay
+        </div>
+        <div class="pm-event-name" id="pmEventName">Nama Event</div>
+        <div class="pm-price-row">
+          <span class="pm-price-label">Total Pembayaran</span>
+          <span class="pm-price-amount" id="pmPriceDisplay">Rp 50.000</span>
+        </div>
+      </div>
+      <button class="pm-close" onclick="closePaymentModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- STEPS -->
+    <div class="pm-steps">
+      <div class="pm-step active" id="pmStep1">
+        <div class="pm-step-circle" id="pmCircle1">1</div>
+        <div class="pm-step-label">Pilih Metode</div>
+      </div>
+      <div class="pm-step-line" id="pmLine1"></div>
+      <div class="pm-step" id="pmStep2">
+        <div class="pm-step-circle" id="pmCircle2">2</div>
+        <div class="pm-step-label">Konfirmasi</div>
+      </div>
+      <div class="pm-step-line" id="pmLine2"></div>
+      <div class="pm-step" id="pmStep3">
+        <div class="pm-step-circle" id="pmCircle3">3</div>
+        <div class="pm-step-label">Selesai</div>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="pm-body">
+
+      <!-- PAGE 1: PILIH METODE -->
+      <div id="pmPage1">
+        <div class="pm-method-tabs">
+          <button class="pm-tab active" onclick="switchMethodTab('qris',this)">
+            <i class="fas fa-qrcode"></i> QRIS
+          </button>
+          <button class="pm-tab" onclick="switchMethodTab('va',this)">
+            <i class="fas fa-university"></i> Transfer Bank
+          </button>
+          <button class="pm-tab" onclick="switchMethodTab('ewallet',this)">
+            <i class="fas fa-wallet"></i> E-Wallet
+          </button>
+          <button class="pm-tab" onclick="switchMethodTab('mini',this)">
+            <i class="fas fa-store"></i> Minimarket
+          </button>
+        </div>
+
+        <!-- QRIS PANEL -->
+        <div class="pm-panel active" id="panelQris">
+          <div class="pm-qris-container">
+            <div class="pm-qris-info">
+              <div class="pm-qris-apps">
+                <span>GoPay</span><span>OVO</span><span>DANA</span>
+                <span>ShopeePay</span><span>LinkAja</span><span>& semua e-wallet</span>
+              </div>
+              <p class="pm-qris-desc">Scan QR Code menggunakan aplikasi e-wallet atau mobile banking apapun yang mendukung QRIS.</p>
+            </div>
+            <div class="pm-qris-box">
+              <div class="qris-frame">
+                <div class="qris-inner" id="qrisGrid"></div>
+                <div class="qris-logo"><i class="fas fa-calendar-check"></i></div>
+                <div class="qris-scan-anim"></div>
+              </div>
+              <div class="qris-expiry">
+                <i class="fas fa-clock"></i>
+                Berlaku <span id="qrisCountdown">14:59</span>
+              </div>
+            </div>
+          </div>
+          <div class="pm-steps-guide">
+            <div class="guide-step"><span>1</span> Buka aplikasi e-wallet kamu</div>
+            <div class="guide-step"><span>2</span> Pilih menu Scan / Bayar</div>
+            <div class="guide-step"><span>3</span> Arahkan kamera ke QR Code</div>
+            <div class="guide-step"><span>4</span> Konfirmasi pembayaran</div>
+          </div>
+        </div>
+
+        <!-- VA PANEL -->
+        <div class="pm-panel" id="panelVa">
+          <div class="pm-bank-grid">
+            <div class="pm-bank-card" data-bank="BCA" onclick="selectBankCard('BCA',this)">
+              <div class="bank-logo bca">BCA</div>
+              <span>Bank Central Asia</span>
+            </div>
+            <div class="pm-bank-card" data-bank="Mandiri" onclick="selectBankCard('Mandiri',this)">
+              <div class="bank-logo mandiri">MDR</div>
+              <span>Bank Mandiri</span>
+            </div>
+            <div class="pm-bank-card" data-bank="BRI" onclick="selectBankCard('BRI',this)">
+              <div class="bank-logo bri">BRI</div>
+              <span>Bank BRI</span>
+            </div>
+            <div class="pm-bank-card" data-bank="BNI" onclick="selectBankCard('BNI',this)">
+              <div class="bank-logo bni">BNI</div>
+              <span>Bank BNI</span>
+            </div>
+            <div class="pm-bank-card" data-bank="BSI" onclick="selectBankCard('BSI',this)">
+              <div class="bank-logo bsi">BSI</div>
+              <span>Bank Syariah Indonesia</span>
+            </div>
+            <div class="pm-bank-card" data-bank="CIMB" onclick="selectBankCard('CIMB',this)">
+              <div class="bank-logo cimb">CIMB</div>
+              <span>CIMB Niaga</span>
+            </div>
+          </div>
+          <div class="pm-va-detail" id="vaDetail">
+            <div class="va-detail-header">
+              <div class="va-bank-name" id="vaBankName">—</div>
+              <div class="va-badge">Virtual Account</div>
+            </div>
+            <div class="va-number-row">
+              <div>
+                <div class="va-label">Nomor Virtual Account</div>
+                <div class="va-number" id="vaNumber">—</div>
+              </div>
+              <button class="va-copy-btn" onclick="copyVA()">
+                <i class="fas fa-copy"></i> Salin
+              </button>
+            </div>
+            <div class="va-amount-row">
+              <span>Jumlah Transfer (tepat)</span>
+              <span class="va-amount" id="vaAmount">—</span>
+            </div>
+            <div class="va-note">
+              <i class="fas fa-info-circle"></i>
+              Transfer sesuai nominal <strong>tepat</strong> termasuk kode unik. Berlaku <strong>24 jam</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- EWALLET PANEL -->
+        <div class="pm-panel" id="panelEwallet">
+          <div class="pm-ewallet-grid">
+            <div class="pm-ew-card" data-ew="GoPay" onclick="selectEwCard('GoPay',this)">
+              <div class="ew-icon" style="background:#00AED6">
+                <i class="fas fa-bolt"></i>
+              </div>
+              <span>GoPay</span>
+            </div>
+            <div class="pm-ew-card" data-ew="OVO" onclick="selectEwCard('OVO',this)">
+              <div class="ew-icon" style="background:#4C3494">
+                <i class="fas fa-circle"></i>
+              </div>
+              <span>OVO</span>
+            </div>
+            <div class="pm-ew-card" data-ew="DANA" onclick="selectEwCard('DANA',this)">
+              <div class="ew-icon" style="background:#118EEA">
+                <i class="fas fa-wallet"></i>
+              </div>
+              <span>DANA</span>
+            </div>
+            <div class="pm-ew-card" data-ew="ShopeePay" onclick="selectEwCard('ShopeePay',this)">
+              <div class="ew-icon" style="background:#EE4D2D">
+                <i class="fas fa-shopping-bag"></i>
+              </div>
+              <span>ShopeePay</span>
+            </div>
+            <div class="pm-ew-card" data-ew="LinkAja" onclick="selectEwCard('LinkAja',this)">
+              <div class="ew-icon" style="background:#E82529">
+                <i class="fas fa-link"></i>
+              </div>
+              <span>LinkAja</span>
+            </div>
+          </div>
+          <div class="pm-ew-input-wrap" id="ewInputWrap">
+            <div class="pm-ew-selected-info" id="ewSelectedInfo"></div>
+            <label class="pm-input-label" id="ewPhoneLabel">Nomor HP terdaftar di e-wallet</label>
+            <div class="pm-phone-input">
+              <span class="pm-phone-prefix">+62</span>
+              <input type="tel" id="ewPhone" placeholder="812-3456-7890"
+                     oninput="formatEwPhone(this)" maxlength="13"/>
+            </div>
+            <div class="pm-ew-note">
+              <i class="fas fa-info-circle"></i>
+              Link pembayaran akan dikirim ke nomor ini
+            </div>
+          </div>
+        </div>
+
+        <!-- MINIMARKET PANEL -->
+        <div class="pm-panel" id="panelMini">
+          <div class="pm-mini-grid">
+            <div class="pm-mini-card" data-mini="Indomaret" onclick="selectMiniCard('Indomaret',this)">
+              <div class="mini-icon indomaret">
+                <i class="fas fa-store"></i>
+              </div>
+              <span>Indomaret</span>
+            </div>
+            <div class="pm-mini-card" data-mini="Alfamart" onclick="selectMiniCard('Alfamart',this)">
+              <div class="mini-icon alfamart">
+                <i class="fas fa-store-alt"></i>
+              </div>
+              <span>Alfamart</span>
+            </div>
+            <div class="pm-mini-card" data-mini="Alfamidi" onclick="selectMiniCard('Alfamidi',this)">
+              <div class="mini-icon alfamidi">
+                <i class="fas fa-shopping-basket"></i>
+              </div>
+              <span>Alfamidi</span>
+            </div>
+          </div>
+          <div class="pm-mini-code-wrap" id="miniCodeWrap">
+            <div class="mini-code-card">
+              <div class="mini-code-header">
+                <span id="miniStoreBadge">Indomaret</span>
+                <span class="mini-code-expires">Berlaku 24 jam</span>
+              </div>
+              <div class="mini-code-label">Kode Pembayaran</div>
+              <div class="mini-code-number" id="miniCodeNum">—</div>
+              <div class="mini-code-amount" id="miniCodeAmount">—</div>
+              <button class="mini-copy-btn" onclick="copyMiniCode()">
+                <i class="fas fa-copy"></i> Salin Kode
+              </button>
+            </div>
+            <div class="mini-instructions">
+              <div class="mini-inst-title">Cara Bayar di Kasir:</div>
+              <ol>
+                <li>Datangi kasir <span id="miniStoreNameInst">Indomaret</span> terdekat</li>
+                <li>Tunjukkan kode ini atau sebut ke kasir</li>
+                <li>Bayar sesuai nominal yang tertera</li>
+                <li>Simpan struk sebagai bukti pembayaran</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIAYA ADMIN -->
+        <div class="pm-fee-bar" id="pmFeeBar" style="display:none">
+          <div class="fee-bar-left">
+            <i class="fas fa-receipt"></i>
+            <span>Biaya layanan:</span>
+            <strong id="pmFeeDisplay">—</strong>
+          </div>
+          <div class="fee-bar-total">
+            Total: <strong id="pmTotalDisplay">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 2: KONFIRMASI -->
+      <div id="pmPage2" style="display:none">
+        <div class="pm-confirm-header">
+          <i class="fas fa-lock" style="color:var(--emerald)"></i>
+          Ringkasan Pembayaran
+        </div>
+        <div class="pm-confirm-card">
+          <div class="pm-confirm-event" id="pmConfirmEvent">—</div>
+          <div class="pm-confirm-rows">
+            <div class="pm-cr"><span>Tanggal Event</span><span id="pmConfirmDate">—</span></div>
+            <div class="pm-cr"><span>Nama Peserta</span><span id="pmConfirmUser">—</span></div>
+            <div class="pm-cr"><span>NIM</span><span id="pmConfirmNim">—</span></div>
+            <div class="pm-cr-divider"></div>
+            <div class="pm-cr"><span>Harga Tiket</span><span id="pmConfirmPrice">—</span></div>
+            <div class="pm-cr" id="pmConfirmFeeRow"><span>Biaya Layanan</span><span id="pmConfirmFee">—</span></div>
+            <div class="pm-cr-divider"></div>
+            <div class="pm-cr pm-cr-total">
+              <span>Total Bayar</span>
+              <span id="pmConfirmTotal">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="pm-confirm-method">
+          <div class="pcm-label">Metode Pembayaran</div>
+          <div class="pcm-value">
+            <span id="pmConfirmMethodIcon">🏦</span>
+            <div>
+              <div class="pcm-name" id="pmConfirmMethodName">—</div>
+              <div class="pcm-sub" id="pmConfirmMethodSub">—</div>
+            </div>
+          </div>
+        </div>
+        <div class="pm-loading" id="pmLoadingWrap">
+          <div class="pm-spinner"></div>
+          <span id="pmLoadingText">Memverifikasi...</span>
+        </div>
+      </div>
+
+      <!-- PAGE 3: SUKSES -->
+      <div id="pmPage3" style="display:none">
+        <div class="pm-success-wrap">
+          <div class="pm-success-anim">
+            <div class="pm-success-circle">
+              <i class="fas fa-check"></i>
+            </div>
+            <div class="pm-success-rings">
+              <span></span><span></span>
+            </div>
+          </div>
+          <div class="pm-success-title">Pembayaran Berhasil!</div>
+          <div class="pm-success-desc">Pendaftaran kamu telah dikonfirmasi. Cek email untuk detail lengkap.</div>
+          <div class="pm-receipt">
+            <div class="receipt-header">
+              <i class="fas fa-receipt"></i> Bukti Pembayaran
+            </div>
+            <div class="receipt-id" id="pmReceiptId">EC-2025-XXXXXX</div>
+            <div class="receipt-rows">
+              <div><span>Event</span><span id="pmSucEvent">—</span></div>
+              <div><span>Metode</span><span id="pmSucMethod">—</span></div>
+              <div><span>Total</span><span id="pmSucTotal">—</span></div>
+              <div><span>Status</span><span class="receipt-status">✓ Lunas</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="pm-footer">
+      <button class="pm-btn-back-step" id="pmBtnBack" style="display:none" onclick="pmGoBack()">
+        <i class="fas fa-arrow-left"></i> Kembali
+      </button>
+      <button class="pm-btn-main" id="pmBtnMain" onclick="pmBtnAction()">
+        <i class="fas fa-arrow-right"></i>
+        <span id="pmBtnLabel">Lanjutkan</span>
+      </button>
+      <div class="pm-secure-badge">
+        <i class="fas fa-lock"></i>
+        Transaksi aman · SSL Encrypted · Powered by <strong>Eventify Pay</strong>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
